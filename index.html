@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3efe4" />
+    <meta
+      name="description"
+      content="미국장 지수와 VOE(Vanguard Morningstar Mid-Cap Value ETF)를 한 화면에서 읽는 데일리 브리핑 대시보드"
+    />
+    <title>미국장 · VOE 브리핑</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="page header-inner">
+        <div class="brand">
+          <p class="wordmark">US / VOE BRIEF</p>
+          <p class="brand-sub">미국장 · 미드캡 밸류 데일리</p>
+        </div>
+        <div class="session" aria-label="데이터 기준 시각">
+          <span id="session-label">장중 스냅샷</span>
+          <span id="session-time" class="session-time">12.16 11:04 ET</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="ticker" aria-label="주요 시세 스냅샷">
+      <div id="ticker-inner" class="page ticker-inner">
+        <div class="ticker-item ticker-down">
+          <p class="ticker-name">S&amp;P 500</p>
+          <p class="ticker-value">6,950.11</p>
+          <p class="ticker-delta down">-0.49%</p>
+          <p class="ticker-time">11:04 ET</p>
+        </div>
+        <div class="ticker-item ticker-up">
+          <p class="ticker-name">NASDAQ</p>
+          <p class="ticker-value">23,135.27</p>
+          <p class="ticker-delta up">+0.12%</p>
+          <p class="ticker-time">11:02 ET</p>
+        </div>
+        <div class="ticker-item ticker-down">
+          <p class="ticker-name">DOW 30</p>
+          <p class="ticker-value">47,684.17</p>
+          <p class="ticker-delta down">-0.06%</p>
+          <p class="ticker-time">09:44 ET</p>
+        </div>
+        <div class="ticker-item ticker-up">
+          <p class="ticker-name">US 10Y</p>
+          <p class="ticker-value">4.86%</p>
+          <p class="ticker-delta up">+0.02p</p>
+          <p class="ticker-time">11:02 ET</p>
+        </div>
+        <div class="ticker-item ticker-focus ticker-up">
+          <p class="ticker-name">VOE</p>
+          <p class="ticker-value">195.79</p>
+          <p class="ticker-delta up">+0.04%</p>
+          <p class="ticker-time">10:58 ET</p>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" class="page">
+      <section class="page-head" aria-labelledby="page-title">
+        <div class="page-head-copy">
+          <p id="page-kicker" class="kicker">DAILY MARKET NOTE · 2026.12.17</p>
+          <h1 id="page-title">미국장과 VOE, 오늘의 브리핑</h1>
+          <p id="page-deck" class="deck">
+            미국장은 지수별로 온도차를 보이고 있습니다. 다우는 보합권, S&amp;P
+            500은 약세, 나스닥은 소폭 상승입니다. VOE는 200일선을 밑돈 채 작은
+            폭으로 움직이고, 10년물 금리는 4.86%를 가리킵니다.
+          </p>
+        </div>
+        <div class="head-actions">
+          <button id="copy-brief" class="btn btn-primary" type="button">
+            브리핑 복사
+          </button>
+          <p id="page-meta" class="meta">12.16 장중 스냅샷 · 투자 조언 아님</p>
+        </div>
+      </section>
+
+      <div class="dashboard">
+        <div class="main-col">
+          <section class="briefing" aria-labelledby="briefing-title">
+            <div class="section-head">
+              <div class="section-title">
+                <p class="section-index">01</p>
+                <h2 id="briefing-title">오늘의 브리핑</h2>
+              </div>
+              <div class="filters" role="group" aria-label="브리핑 분류">
+                <button
+                  class="filter is-active"
+                  type="button"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  전체
+                </button>
+                <button
+                  class="filter"
+                  type="button"
+                  data-filter="market"
+                  aria-pressed="false"
+                >
+                  시장
+                </button>
+                <button
+                  class="filter"
+                  type="button"
+                  data-filter="voe"
+                  aria-pressed="false"
+                >
+                  VOE
+                </button>
+              </div>
+            </div>
+            <p id="filter-status" class="sr-only" aria-live="polite">
+              3개 브리핑 표시 중
+            </p>
+
+            <div id="brief-list" class="brief-list">
+              <article class="story" data-category="market">
+                <div class="story-top">
+                  <span class="tag">시장</span>
+                  <span class="story-time">11:04 ET</span>
+                </div>
+                <h3>지수별 온도차, 다우는 보합권</h3>
+                <p>
+                  수요일장은 지수별 움직임이 갈리고 있습니다. 다우는 보합권,
+                  S&amp;P 500은 0.5% 안팎 약세, 나스닥은 소폭 상승입니다.
+                </p>
+                <p class="story-source">
+                  출처:
+                  <a
+                    href="https://finance.yahoo.com/quote/%5EGSPC/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Yahoo Finance · S&amp;P 500</a
+                  >,
+                  <a
+                    href="https://finance.yahoo.com/quote/%5EIXIC/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Yahoo Finance · Nasdaq</a
+                  >,
+                  <a
+                    href="https://markets.businessinsider.com/index/dow_jones"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Business Insider</a
+                  >
+                </p>
+              </article>
+
+              <article class="story" data-category="voe">
+                <div class="story-top">
+                  <span class="tag">VOE</span>
+                  <span class="story-time">10:58 ET</span>
+                </div>
+                <h3>VOE, 200일선 아래에서 조용한 보합</h3>
+                <p>
+                  VOE는 195.79달러로 전일 종가 대비 0.04% 올랐습니다. 당일 범위는
+                  194.80~195.92달러, 200일선 199.51달러를 약 1.9% 밑돕니다.
+                  52주 범위는 176.66~215.35달러입니다.
+                </p>
+                <p class="story-source">
+                  출처:
+                  <a
+                    href="https://www.perplexity.ai/finance/VOE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Perplexity Finance</a
+                  >,
+                  <a
+                    href="https://investor.vanguard.com/investment-products/etfs/profile/voe"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Vanguard</a
+                  >
+                </p>
+              </article>
+
+              <article class="story" data-category="market">
+                <div class="story-top">
+                  <span class="tag">시장</span>
+                  <span class="story-time">11:02 ET</span>
+                </div>
+                <h3>10년물 4.86%, 장중 소폭 상승</h3>
+                <p>
+                  미국 10년물 국채금리는 4.86%로 전일보다 0.02포인트 올랐습니다.
+                  장중 4.85~4.88% 범위에서 움직였습니다.
+                </p>
+                <p class="story-source">
+                  출처:
+                  <a
+                    href="https://www.perplexity.ai/finance/%5ETNX"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Perplexity Finance</a
+                  >
+                </p>
+              </article>
+            </div>
+            <p id="filter-empty" class="empty-state" hidden>
+              이 분류의 브리핑이 아직 없습니다.
+            </p>
+          </section>
+
+          <section class="econ-news" aria-labelledby="econ-news-title">
+            <div class="section-head econ-news-head">
+              <div class="section-title">
+                <p class="section-index">US</p>
+                <h2 id="econ-news-title">미국 경제뉴스</h2>
+              </div>
+              <p class="section-note">브리핑에 링크 첨부</p>
+            </div>
+
+            <div class="news-panel">
+              <div class="news-panel-intro">
+                <p class="news-panel-copy">
+                  참고할 기사나 경제지표 발표 링크를 이 브리핑 옆에 붙여 두세요.
+                  첨부 항목은 새로고침하면 초기화됩니다.
+                </p>
+                <div class="news-source-shortcuts" aria-label="미국 경제지표 원문">
+                  <a
+                    href="https://www.bls.gov/news.release/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >BLS</a
+                  >
+                  <a
+                    href="https://www.bea.gov/news"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >BEA</a
+                  >
+                  <a
+                    href="https://www.federalreserve.gov/newsevents/pressreleases.htm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Fed</a
+                  >
+                </div>
+              </div>
+
+              <form id="news-form" class="news-form" novalidate>
+                <div class="news-field">
+                  <label for="news-title-input">뉴스 제목</label>
+                  <input
+                    id="news-title-input"
+                    name="newsTitle"
+                    type="text"
+                    maxlength="90"
+                    placeholder="예: 11월 고용보고서"
+                    required
+                  />
+                </div>
+                <div class="news-field">
+                  <label for="news-url-input">링크</label>
+                  <input
+                    id="news-url-input"
+                    name="newsUrl"
+                    type="url"
+                    inputmode="url"
+                    placeholder="https://"
+                    required
+                  />
+                </div>
+                <button class="btn btn-attach" type="submit">뉴스 첨부</button>
+              </form>
+              <p id="news-error" class="news-error" role="alert" hidden>
+                제목과 http(s) 링크를 확인해 주세요.
+              </p>
+
+              <ul id="news-list" class="news-list" aria-live="polite">
+                <li class="news-empty" id="news-empty">
+                  아직 첨부된 뉴스가 없습니다.
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <aside class="rail" aria-label="VOE 상세, 3개월 흐름과 점검 항목">
+          <section class="voe-card" aria-labelledby="voe-title">
+            <div class="voe-head">
+              <div>
+                <p class="voe-kicker">VOE · ETF</p>
+                <h2 id="voe-title">Vanguard Morningstar<br />Mid-Cap Value</h2>
+              </div>
+              <span class="voe-badge">NYSE Arca</span>
+            </div>
+
+            <div class="voe-price-row">
+              <p id="voe-price" class="voe-price">$195.79</p>
+              <p id="voe-delta" class="voe-delta">▲ 0.04%</p>
+            </div>
+            <p id="voe-asof" class="voe-asof">2026.12.16 10:58 ET · 전일 종가 $195.71</p>
+
+            <div class="voe-chart-block">
+              <div class="voe-chart-head">
+                <p>3개월 종가 흐름</p>
+                <span id="voe-chart-period">2026.09–12</span>
+              </div>
+              <div id="voe-chart" class="voe-chart"></div>
+              <div id="voe-chart-months" class="voe-chart-months" aria-hidden="true">
+                <span>9월</span>
+                <span>10월</span>
+                <span>11월</span>
+                <span>12월</span>
+              </div>
+              <p id="voe-chart-note" class="voe-chart-note">일별 종가 · 12.16 장중 현재가 포함</p>
+            </div>
+
+            <div class="range-block">
+              <div class="range-label-row">
+                <span>당일 범위</span>
+                <span id="voe-day-range">194.80 — 195.92</span>
+              </div>
+              <div class="range-track" aria-hidden="true">
+                <span id="voe-day-marker" class="range-marker" style="--pos: 88%"></span>
+              </div>
+            </div>
+
+            <div class="range-block">
+              <div class="range-label-row">
+                <span>52주 범위</span>
+                <span id="voe-year-range">176.66 — 215.35</span>
+              </div>
+              <div class="range-track" aria-hidden="true">
+                <span id="voe-year-marker" class="range-marker" style="--pos: 49%"></span>
+              </div>
+            </div>
+
+            <dl class="voe-stats">
+              <div>
+                <dt>200일선</dt>
+                <dd id="voe-ma200">$199.51</dd>
+              </div>
+              <div>
+                <dt>200일선 대비</dt>
+                <dd id="voe-ma200-diff" class="caution">-1.9% 아래</dd>
+              </div>
+              <div>
+                <dt>데이터 성격</dt>
+                <dd id="voe-data-type">장중 스냅샷</dd>
+              </div>
+            </dl>
+            <p class="voe-source">
+              <a
+                href="https://finance.yahoo.com/quote/VOE/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Yahoo Finance</a
+              >
+              ·
+              <a
+                href="https://investor.vanguard.com/investment-products/etfs/profile/voe"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Vanguard</a
+              >
+            </p>
+          </section>
+
+          <section class="checklist" aria-labelledby="check-title">
+            <div class="check-head">
+              <div>
+                <p class="section-index">02</p>
+                <h2 id="check-title">VOE 점검</h2>
+              </div>
+              <p id="check-count" class="check-count">0 / 4</p>
+            </div>
+            <div
+              id="check-progress"
+              class="check-progress"
+              role="progressbar"
+              aria-label="VOE 점검 완료율"
+              aria-valuemin="0"
+              aria-valuemax="4"
+              aria-valuenow="0"
+            >
+              <span id="check-progress-fill"></span>
+            </div>
+
+            <div class="check-list">
+              <button
+                class="check-row"
+                type="button"
+                role="checkbox"
+                aria-checked="false"
+              >
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <span class="check-label">가격 변동</span>
+                  <span id="check-price-detail" class="check-detail">195.79 · +0.04% · 2% 기준 미달</span>
+                </span>
+                <span class="check-state">확인</span>
+              </button>
+              <button
+                class="check-row"
+                type="button"
+                role="checkbox"
+                aria-checked="false"
+              >
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <span class="check-label">분배금 · 보수</span>
+                  <span class="check-detail">새 공시 직접 확인</span>
+                </span>
+                <span class="check-state">확인</span>
+              </button>
+              <button
+                class="check-row"
+                type="button"
+                role="checkbox"
+                aria-checked="false"
+              >
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <span class="check-label">지수 · 구성</span>
+                  <span class="check-detail">변경 여부 확인</span>
+                </span>
+                <span class="check-state">확인</span>
+              </button>
+              <button
+                class="check-row"
+                type="button"
+                role="checkbox"
+                aria-checked="false"
+              >
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-copy">
+                  <span class="check-label">주요 종목 뉴스</span>
+                  <span class="check-detail">자동 점검 대상</span>
+                </span>
+                <span class="check-state">확인</span>
+              </button>
+            </div>
+
+            <p class="check-foot">
+              자동 점검 설정 · 매일 08:00 KST<br />
+              가격은 전일 대비 2% 이상일 때만 별도 알림
+            </p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page footer-grid">
+        <div>
+          <p class="footer-label">읽는 법</p>
+          <p id="footer-copy" class="footer-copy">
+            2026년 12월 16일 09:44~11:04 ET에 수집한 장중 스냅샷입니다. 시세는
+            지연되거나 서로 다른 시각의 값일 수 있으며, 실시간 호가가 아닙니다.
+            투자 판단의 근거로 쓰지 마세요.
+          </p>
+        </div>
+        <div>
+          <p class="footer-label">출처</p>
+          <ul class="source-list" role="list">
+            <li>
+              <a
+                href="https://finance.yahoo.com/quote/VOE/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Yahoo Finance · VOE</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://finance.yahoo.com/quote/%5EGSPC/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Yahoo Finance · S&amp;P 500</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://finance.yahoo.com/quote/%5EIXIC/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Yahoo Finance · Nasdaq</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://finance.yahoo.com/quote/%5EDJI/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Yahoo Finance · Dow 30</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://finance.yahoo.com/quote/%5ETNX/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Yahoo Finance · US 10Y</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://investor.vanguard.com/investment-products/etfs/profile/voe"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Vanguard · VOE</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

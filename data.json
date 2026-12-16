@@ -1,0 +1,83 @@
+{
+  "sessionLabel": "장중 스냅샷",
+  "sessionTime": "12.16 11:04 ET",
+  "kicker": "DAILY MARKET NOTE · 2026.12.17",
+  "deck": "미국장은 지수별로 온도차를 보이고 있습니다. 다우는 보합권, S&P 500은 약세, 나스닥은 소폭 상승입니다. VOE는 200일선을 밑돈 채 작은 폭으로 움직이고, 10년물 금리는 4.86%를 가리킵니다.",
+  "meta": "12.16 장중 스냅샷 · 투자 조언 아님",
+  "footerCopy": "2026년 12월 16일 09:44~11:04 ET에 수집한 장중 스냅샷입니다. 시세는 지연되거나 서로 다른 시각의 값일 수 있으며, 실시간 호가가 아닙니다. 투자 판단의 근거로 쓰지 마세요.",
+  "tickers": [
+    { "name": "S&P 500", "value": "6,950.11", "delta": "-0.49%", "isUp": false, "time": "11:04 ET", "isFocus": false },
+    { "name": "NASDAQ", "value": "23,135.27", "delta": "+0.12%", "isUp": true, "time": "11:02 ET", "isFocus": false },
+    { "name": "DOW 30", "value": "47,684.17", "delta": "-0.06%", "isUp": false, "time": "09:44 ET", "isFocus": false },
+    { "name": "US 10Y", "value": "4.86%", "delta": "+0.02p", "isUp": true, "time": "11:02 ET", "isFocus": false },
+    { "name": "VOE", "value": "195.79", "delta": "+0.04%", "isUp": true, "time": "10:58 ET", "isFocus": true }
+  ],
+  "stories": [
+    {
+      "category": "market",
+      "tag": "시장",
+      "time": "11:04 ET",
+      "title": "지수별 온도차, 다우는 보합권",
+      "summary": "수요일장은 지수별 움직임이 갈리고 있습니다. 다우는 보합권, S&P 500은 0.5% 안팎 약세, 나스닥은 소폭 상승입니다.",
+      "sources": [
+        { "label": "Yahoo Finance · S&P 500", "url": "https://finance.yahoo.com/quote/%5EGSPC/" },
+        { "label": "Yahoo Finance · Nasdaq", "url": "https://finance.yahoo.com/quote/%5EIXIC/" },
+        { "label": "Yahoo Finance · Dow 30", "url": "https://finance.yahoo.com/quote/%5EDJI/" }
+      ]
+    },
+    {
+      "category": "voe",
+      "tag": "VOE",
+      "time": "10:58 ET",
+      "title": "VOE, 200일선 아래에서 조용한 보합",
+      "summary": "VOE는 195.79달러로 전일 종가 대비 0.04% 올랐습니다. 당일 범위는 194.80~195.92달러, 200일선 199.51달러를 약 1.9% 밑돕니다. 52주 범위는 176.66~215.35달러입니다.",
+      "sources": [
+        { "label": "Yahoo Finance · VOE", "url": "https://finance.yahoo.com/quote/VOE/" },
+        { "label": "Vanguard", "url": "https://investor.vanguard.com/investment-products/etfs/profile/voe" }
+      ]
+    },
+    {
+      "category": "market",
+      "tag": "시장",
+      "time": "11:02 ET",
+      "title": "10년물 4.86%, 장중 소폭 상승",
+      "summary": "미국 10년물 국채금리는 4.86%로 전일보다 0.02포인트 올랐습니다. 장중 4.85~4.88% 범위에서 움직였습니다.",
+      "sources": [
+        { "label": "Yahoo Finance · US 10Y", "url": "https://finance.yahoo.com/quote/%5ETNX/" }
+      ]
+    }
+  ],
+  "voe": {
+    "price": 195.79,
+    "changePct": 0.04,
+    "isUp": true,
+    "asof": "2026.12.16 10:58 ET · 전일 종가 $195.71",
+    "chartPeriod": "2026.09–12",
+    "chartMonths": ["9월", "10월", "11월", "12월"],
+    "chartNote": "일별 종가 · 12.16 장중 현재가 포함",
+    "dayRangeText": "194.80 — 195.92",
+    "dayPosPct": 88,
+    "yearRangeText": "176.66 — 215.35",
+    "yearPosPct": 49,
+    "ma200": 199.51,
+    "ma200DiffPct": -1.9,
+    "ma200DiffText": "-1.9% 아래",
+    "dataType": "장중 스냅샷",
+    "checkPriceDetail": "195.79 · +0.04% · 2% 기준 미달",
+    "chart": {
+      "start": "2026-09-16",
+      "end": "2026-12-16",
+      "closes": [
+        201.74, 203.41, 202.2, 202.07, 201.35, 199.97, 199.12, 199.85, 197.54,
+        196.99, 195.53, 197.3, 197.99, 199.53, 200.78, 199.07, 201.43, 202.23,
+        203.16, 203.96, 203.36, 205.24, 205.77, 204.38, 206.9, 207.52, 209.3,
+        208.04, 208.89, 208.62, 208.7, 211.01, 211.09, 212.31, 210.86, 213.73,
+        208.24, 206.83, 211.2, 211.2, 212.92, 211.25, 212.13, 210.28, 207.23,
+        205.74, 202.56, 199.46, 203.41, 204.88, 206.99, 209.33, 208.26, 208.97,
+        210.12, 210.17, 210.51, 208.81, 208.28, 208.27, 202.12, 200.22, 198.43,
+        195.71, 195.79
+      ]
+    }
+  },
+  "briefText": "2026.12.17 미국장·VOE 브리핑\n기준: 2026.12.16 09:44~11:04 ET 장중 스냅샷\n\n[시장] 지수별 온도차, 다우는 보합권\n- 다우 47,684.17 (-0.06%), S&P 500 6,950.11 (-0.49%), 나스닥 23,135.27 (+0.12%).\n- 수요일장은 지수별 움직임이 갈리고 있습니다.\n\n[VOE] 200일선 아래에서 조용한 보합\n- VOE 195.79달러 (+0.04%), 당일 범위 194.80~195.92달러.\n- 200일선 199.51달러를 약 1.9% 밑돌고, 52주 범위는 176.66~215.35달러입니다.\n\n[금리] 10년물 4.86%, 장중 소폭 상승\n- 미국 10년물 국채금리는 4.86%로 전일보다 0.02포인트 올랐습니다.\n- 장중 4.85~4.88% 범위에서 움직였습니다.\n\n[점검] VOE 가격 변동, 분배금·보수, 지수·구성, 주요 종목 뉴스를 확인하세요.\n- 가격은 전일 대비 2% 이상일 때만 별도 알림 대상입니다.\n\n출처: Yahoo Finance, Vanguard\n투자 조언이 아닙니다."
+}
